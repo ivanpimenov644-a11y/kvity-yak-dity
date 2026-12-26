@@ -246,7 +246,7 @@ route();
 
 /* ===== ШАПКА ===== */
 $('uPhone').innerHTML='Дзвоніть: '+(SHOP.phone?`<a href="tel:${SHOP.phone}">${SHOP.phone}</a>`:'0 (00) 000-00-00');
-const pageLinks='<a href="#zamovlennia" data-pay>Оплата і доставка</a><button data-acc>Відстежити замовлення</button>';
+const pageLinks='<a href="#zamovlennia" data-pay>Оплата і доставка</a><button data-acc>Мої замовлення</button>';
 $('careBox').innerHTML=contact()+'<a href="#zamovlennia">Питання про догляд</a><a href="#pidbir">Допомога з вибором рослини</a>';
 const col=(t,k,r)=>`<div><h3>${t}</h3>${P.filter(p=>k==='tool'?p.form===k:SETS[k][1](p)).map(p=>`<button data-open="${p.id}">${p.name}</button>`).join('')}${goBtn(k,'<b>'+r+'</b>')}</div>`;
 $('mega').innerHTML=col('Вазончики для дому','home','Усі для дому')+col('Вазончики для саду','yard','Усі для саду')+col('Інструменти','tool','Усі інструменти')+`<div><h3>Допомога</h3><a href="#pidbir">Підібрати рослину</a>${goBtn('shade','Для тіні')}<div class="mob">${pageLinks}</div></div>`;
