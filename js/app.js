@@ -240,18 +240,21 @@ if(SR&&!window.claude){$('mic').hidden=false;let r=null;$('mic').onclick=()=>{if
 
 /* ===== КВІТОЧКА-ПОДАРУНОК: вистрибує новому відвідувачу, натиснув — знижка в кошику ===== */
 if(GIFT>0&&!gift.on&&!gift.no&&!hist.length)setTimeout(()=>{
-const g=document.createElement('div');g.className='gift';
+const g=document.createElement('div');g.className='gift'+(Math.random()<.5?' left':'');
 g.innerHTML=`<button class="gf" aria-label="Квіточка з подарунком. Натисніть, щоб отримати"><span>Натисніть мене!</span><img src="img/kvitka-podarunok.webp" alt="" width="256" height="236"></button><button class="gx" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
 document.body.append(g);
-const bye=()=>{g.classList.add('off');setTimeout(()=>g.remove(),350)};
+/* визирає 7 с, ховається, за 3 с вистрибує з іншого боку; під курсором чи пальцем не тікає */
+let ht;const later=(f,ms)=>{clearTimeout(ht);ht=setTimeout(f,ms)},peek=()=>{if(gift.on)return;g.classList.toggle('left');g.classList.remove('dive');later(hide,7000)},
+hide=()=>{if(gift.on)return;if(g.matches(':hover,:focus-within')||document.hidden)return later(hide,1500);g.classList.add('dive');later(peek,3000)};later(hide,7000);
+const bye=()=>{clearTimeout(ht);g.classList.add('off');setTimeout(()=>g.remove(),350)};
 g.addEventListener('click',e=>{
 if(e.target.closest('.gx,[data-go]')){if(!gift.on){gift={no:1};store('kvity-gift',gift)}return bye()}
 if(!e.target.closest('.gf'))return;
-gift={on:1};store('kvity-gift',gift);
+gift={on:1};store('kvity-gift',gift);clearTimeout(ht);g.classList.remove('dive');const sd=g.classList.contains('left')?-1:1;
 g.classList.add('got');g.innerHTML=`<div class="gc" role="status"><img src="img/kvitka-podarunok.webp" alt="" width="256" height="236"><b>−${GIFT}%</b><p>на ваше перше замовлення. Знижка вже чекає в кошику.</p><button class="btn" data-go="all">Обрати рослину</button></div><button class="gx" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
 g.querySelector('.btn').focus({preventScroll:true});
 if(!calmBelt)for(let i=0;i<18;i++){const p=document.createElement('i'),a=Math.PI*(1+Math.random()*.75),d=110+Math.random()*170;p.style.background=['#f7a8b8','#fbd3df','#ef7f96','#fff1d6'][i%4];g.append(p);
-p.animate([{transform:'translate(0,0) rotate(0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${200+i*30}deg)`,opacity:1,offset:.45},{transform:`translate(${Math.cos(a)*d*1.2}px,${Math.sin(a)*d+190}px) rotate(${500+i*30}deg)`,opacity:0}],{duration:1700+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}
+p.animate([{transform:'translate(0,0) rotate(0) scale(.4)',opacity:1},{transform:`translate(${sd*Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${200+i*30}deg)`,opacity:1,offset:.45},{transform:`translate(${sd*Math.cos(a)*d*1.2}px,${Math.sin(a)*d+190}px) rotate(${500+i*30}deg)`,opacity:0}],{duration:1700+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}
 });
 g.addEventListener('keydown',e=>{if(e.key==='Escape')g.querySelector('.gx').click()});
 },2500);
