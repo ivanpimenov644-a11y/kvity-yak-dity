@@ -215,3 +215,7 @@ body{font-size:17px;line-height:1.55}h1,h2,h3{letter-spacing:-.015em}h2{font-siz
 @media(min-width:1001px) and (max-width:1180px){.bar .in{max-width:680px;margin:0 auto}}
 /* Фото товару в підборі */
 .three button>img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:18px}
+/* Квіти на фоні блока «Нехай у вас усе приживеться» */
+.bye{isolation:isolate}.sad{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.sad img{position:absolute;width:auto!important;max-width:none;aspect-ratio:auto!important;margin:0!important;object-fit:contain;-webkit-mask:none!important;mask:none!important;opacity:.78}
+.sad{--dn:0px}@media(max-width:1700px){.sad{--dn:120px}.sad img[style*="left:77"]{display:none}}@media(max-width:1300px){.sad{--dn:175px}.sad .w{display:none}}
+@media(max-width:640px){.sad{display:none}}
