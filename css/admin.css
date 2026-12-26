@@ -1,0 +1,18 @@
+/* Стилі лише для сторінки admin.html */
+.adm{background:#f1f7ee}.ah{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px);background:var(--green);color:#fff}
+.ah nav{display:flex;gap:18px}.ah a,.ah button,.lnk{text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.aw{max-width:760px;margin:auto;padding:28px 16px 80px}.adm h1{font-size:32px;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+.adm .btn{background:var(--green)}.adm .btn.ghost{background:#fff;color:var(--green)}.adm .btn:disabled{opacity:.55;cursor:wait}
+.box{background:#fff;border-radius:28px;padding:clamp(18px,4vw,36px)}.box li{margin-bottom:8px}.box li a{color:var(--green);font-weight:600}
+#msg{max-width:none;padding:14px 20px;border-radius:20px;background:var(--lime);font-weight:500}#msg.bad,#err{background:var(--pink);color:var(--hot)}#err{padding:12px 18px;border-radius:18px;max-width:none}
+.adm form>label,.two label{display:block;margin-bottom:18px;font-weight:600}
+.adm input:not([type=checkbox]):not([type=radio]):not([type=file]),.adm select,.adm textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 18px;border:1.5px solid #9db99a;border-radius:20px;background:#fff;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.adm fieldset{border:0;padding:0;margin:0 0 20px}.adm legend{font-weight:600;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:#eaf5e3;cursor:pointer}.opts label:has(:checked){background:var(--green);color:#fff}
+.adm input[type=checkbox],.adm input[type=radio]{accent-color:var(--green);width:18px;height:18px;flex:none}.adm form>.ck1{display:flex;align-items:center;gap:10px;font-weight:400}
+.photo{display:flex;align-items:center;gap:18px;margin-bottom:22px}.photo input{position:absolute;opacity:0;width:1px;height:1px}.photo label{position:relative;cursor:pointer;margin-bottom:8px}.photo label:focus-within{outline:3px solid var(--hot);outline-offset:3px}
+#pv,.rw .th{flex:none;display:grid;place-items:center;overflow:hidden;background:#eaf5e3;color:var(--mute);text-align:center;font-size:13px}#pv{width:130px;height:130px;border-radius:24px}#pv img,.rw .th img{width:100%;height:100%;object-fit:cover}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}#rows{margin-top:16px;display:grid;gap:10px}
+.rw{display:flex;align-items:center;gap:14px;width:100%;padding:10px 18px 10px 10px;border-radius:22px;background:#fff;text-align:left}.rw:hover{box-shadow:0 0 0 2px var(--green)}.rw .th{width:60px;height:60px;border-radius:16px}.rw .nm{flex:1}.rw .nm b,.rw .nm span{display:block}.rw .nm span{font-size:14px;color:var(--mute)}.rw>b{white-space:nowrap}
+.act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}.del{color:var(--hot)}
+@media(max-width:520px){.two{grid-template-columns:1fr;gap:0}.photo{align-items:flex-start}#pv{width:104px;height:104px}}

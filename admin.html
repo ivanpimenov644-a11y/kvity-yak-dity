@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Адмінка: Квіти як діти</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css">
+</head><body class="adm">
+<header class="ah"><b>Адмінка «Квіти як діти»</b><nav><a href="./" target="_blank" rel="noopener">Відкрити сайт</a><button id="exit" hidden>Вийти</button></nav></header>
+<main class="aw">
+<p id="msg" role="status" hidden></p>
+
+<section id="login" class="box" hidden>
+<h1>Вхід</h1>
+<p>Щоб зберігати товари, потрібен ключ GitHub. Він діє 90 днів, потім треба зробити новий.</p>
+<ol>
+<li><a href="https://github.com/settings/personal-access-tokens/new?name=kvity-admin&amp;description=Admin&amp;expires_in=90&amp;contents=write" target="_blank" rel="noopener">Відкрийте сторінку ключа на GitHub</a>.</li>
+<li>У <b>Repository access</b> виберіть <b>Only select repositories</b>, а потім <b>kvity-yak-dity</b>.</li>
+<li>У <b>Permissions</b> має бути <b>Contents: Read and write</b>. Якщо немає, додайте.</li>
+<li>Натисніть <b>Generate token</b>, скопіюйте ключ і вставте сюди.</li>
+</ol>
+<form id="lForm"><label>Ключ<input id="key" type="password" autocomplete="off" spellcheck="false" required></label>
+<label class="ck1"><input id="keep" type="checkbox"> Запам’ятати на цьому комп’ютері</label>
+<button class="btn">Увійти</button></form>
+<p class="small mute">Ключ зберігається лише у вашому браузері й надсилається тільки на GitHub. Нікому його не показуйте.</p>
+</section>
+
+<section id="list" hidden>
+<div class="lh"><h1>Товари</h1><button class="btn" id="add">+ Додати товар</button></div>
+<input id="find" type="search" placeholder="Знайти товар" aria-label="Знайти товар">
+<div id="rows"></div>
+</section>
+
+<section id="edit" class="box" hidden>
+<button id="back" class="lnk" type="button">← До списку</button>
+<h1 id="eT"></h1>
+<form id="eForm" novalidate>
+<div class="photo"><div id="pv"></div><div><label class="btn ghost">Вибрати фото<input id="photo" type="file" accept="image/*"></label><p class="small mute">Найкраще квадратне фото. Розмір зменшиться сам.</p></div></div>
+<label>Назва<input id="name" maxlength="60"></label>
+<label>Розділ<select id="cat"><option value="indoor">Вазончик для дому</option><option value="garden">Садова квітка</option><option value="decor">Зелень і пряні для саду</option><option value="tool">Інструмент або все для посадки</option></select></label>
+<div class="two"><label>Ціна, ₴<input id="price" type="number" min="1" step="1" inputmode="numeric"></label>
+<label>Стара ціна, ₴ (для акції)<input id="old" type="number" min="1" step="1" inputmode="numeric" placeholder="якщо немає, лишіть порожнім"></label></div>
+<label>Розмір<input id="size" maxlength="80" placeholder="Горщик 14 см, висота близько 40 см"></label>
+<label><span id="latL"></span><input id="lat" maxlength="60"></label>
+<label>Короткий опис<textarea id="desc" rows="2" maxlength="200"></textarea></label>
+<label><span id="careL"></span><textarea id="care" rows="3" maxlength="400"></textarea></label>
+<div id="plant">
+<fieldset><legend>Світло (можна кілька)</legend><div class="opts" id="light"></div></fieldset>
+<fieldset><legend>Полив</legend><div class="opts" id="water"></div></fieldset>
+<fieldset><legend>Коли цвіте (якщо не цвіте, лишіть порожнім)</legend><div class="opts" id="bloom"></div></fieldset>
+</div>
+<fieldset><legend>Позначки</legend><div class="opts"><label><input type="checkbox" id="isNew">Новинка</label><label><input type="checkbox" id="hit">Хіт</label><label><input type="checkbox" id="out">Немає в наявності</label></div></fieldset>
+<p id="err" role="alert" hidden></p>
+<div class="act"><button class="btn" id="save">Зберегти на сайт</button><button class="lnk del" type="button" id="del">Видалити товар</button></div>
+</form></section>
+</main>
+<script src="js/admin.js"></script>
+</body></html>

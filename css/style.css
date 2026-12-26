@@ -213,3 +213,5 @@ body{font-size:17px;line-height:1.55}h1,h2,h3{letter-spacing:-.015em}h2{font-siz
 /* Зелене меню: на комп’ютері всі пункти видно одразу, на вужчому екрані переходять у другий рядок */
 @media(min-width:1001px) and (max-width:1400px){.bar .in{flex-wrap:wrap;justify-content:center;gap:4px 0;padding:6px 0;min-height:50px}.bar button,.bar a{padding:0 clamp(5px,.55vw,8px);font-size:14px}}
 @media(min-width:1001px) and (max-width:1180px){.bar .in{max-width:680px;margin:0 auto}}
+/* Фото товару в підборі */
+.three button>img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:18px}
