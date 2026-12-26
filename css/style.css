@@ -235,3 +235,21 @@ body{font-size:17px;line-height:1.55}h1,h2,h3{letter-spacing:-.015em}h2{font-siz
 @keyframes strybok{0%,56%,100%{transform:none}62%{transform:scale(1.08,.9)}74%{transform:translateY(-26px) rotate(-7deg) scale(.97,1.04)}86%{transform:scale(1.06,.93)}93%{transform:translateY(-5px)}}
 @media(max-width:820px){.gift{right:14px;bottom:14px}.gift.left{left:14px}.gf img{width:88px}.gf span{font-size:14px;padding:7px 13px}.gx{bottom:52px}.gc{width:min(270px,calc(100vw - 28px))}}
 @media(prefers-reduced-motion:reduce){.gf,.gf img,.gc{animation:none}}
+/* ===== ТЕЛЕФОН ===== */
+#more{display:none}
+@media(max-width:640px){
+/* Шапка: при гортанні лишається один рядок із каталогом, пошуком і кошиком */
+.top{top:-62px}.top .in{gap:8px}.top .brand{flex:1 0 calc(100% - 108px)}.icons{display:contents}.icons .ico{order:1}.catb{order:2}.find{order:3;flex:1 1 0;min-width:0}.find #mic{display:none}.icons .cartb{order:4;flex:none}.hints{display:none}html{scroll-padding-top:76px}.bar{padding-right:0}
+.band{padding-top:36px;padding-bottom:36px}
+/* Що ви шукаєте */
+.four{margin-top:20px}.four button{padding:14px 14px 16px}.four p,.four b{display:none}.four h3{margin:10px 0 0;text-align:center}
+/* Каталог */
+.tools{gap:10px;margin:18px 0 22px}.tools .pick{flex:none;width:calc(100% + 2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px));padding:2px max(5vw,16px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tools .pick::-webkit-scrollbar{display:none}.tools .pick button{flex:none}.tools .fld{flex:1 1 40%;min-width:0;padding:0 8px 0 14px;font-size:16px}
+.grid.short>:nth-child(n+9){display:none}#more:not([hidden]){display:flex;width:100%;margin-top:26px}
+.card .like{width:36px;height:36px;line-height:36px;font-size:18px}.card .like::after{content:"";position:absolute;inset:-4px}
+/* Підбір: три рослини одна під одною */
+.three{grid-template-columns:minmax(0,1fr);gap:10px}.three button{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center}.three svg,.three button>img{width:92px;height:92px;aspect-ratio:1}.three .bd{padding:0}.three h3{font-size:17px}.three b{margin:3px 0;font-size:18px}
+/* Квіточка-подарунок: менша, підпис лише першого разу, на сторінці товару не закриває кнопку «У кошик» */
+.gf img{width:64px}.gift.met .gf span,.item .gift{display:none}.gx{bottom:34px;right:-16px}
+}
+@media(max-width:350px){.catb svg{display:none}}

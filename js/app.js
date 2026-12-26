@@ -50,15 +50,18 @@ fert:[['can','Розвести й полити'],['gloves','Захистити �
 const pairOf=p=>(PAIR[p.id]||[]).map(([k,w])=>[by(k),w]).filter(([x])=>x&&!x.out);
 const kitRow=([x,w])=>`<div class="kr"><button class="t" style="background:${x.bg||''}" data-open="${x.id}" aria-label="Відкрити: ${x.name}">${pic(x)}</button><div><h3>${x.name}</h3><p>${w}</p><b>${priceOf(x)}</b></div>${cart[x.id]?`<button class="ku on" data-less="${x.id}" aria-label="Прибрати: ${x.name}">✓ Додано</button>`:`<button class="ku" data-more="${x.id}" aria-label="Додати: ${x.name}">+ Додати</button>`}</div>`;
 const card=p=>`<article class="card${p.out?' out':''}">${tags(p)}<button class="ph" style="background:${p.bg||'#eaf5e3'}" data-open="${p.id}" aria-label="Відкрити: ${p.name}">${pic(p)}${p.video?'<span class="vd">▶ Відео</span>':''}</button><button class="like" data-fav="${p.id}" aria-label="В обране: ${p.name}" aria-pressed="${fav.includes(p.id)}">${fav.includes(p.id)?'♥':'♡'}</button><h3><button data-open="${p.id}">${p.name}</button></h3><p class="lat">${p.form==='tool'?p.lat:`<span lang="la">${p.lat}</span>`}<br><span class="fm">${p.size}</span></p><div class="buy"><b>${priceOf(p)}</b>${plus(p)}</div></article>`;
+let shown=''; // на телефоні спершу видно 8 товарів, решта за кнопкою
 function grid(){const tl=cat==='tool';$('catT').textContent=tl?'Усе для посадки':cat==='sale'?'Акції':cat==='fresh'?'Новинки':'Оберіть, хто житиме з вами';$('light').hidden=tl;if(tl){$('light').value='0';}
 const q=$('q').value.trim().toLowerCase(),l=+$('light').value,s=$('sort').value;
 let r=P.filter(p=>(cat==='all'||(SETS[cat]?SETS[cat][1](p):p.form===cat))&&(!$('inst').checked||!p.out)&&(!l||p.light?.includes(l))&&(p.name+' '+p.lat).toLowerCase().includes(q));r=[...r].sort((a,b)=>!s?!!a.out-!!b.out||!!b.img-!!a.img:s==='up'?a.price-b.price:b.price-a.price);
 $('grid').innerHTML=r.map(card).join('')||'<p style="grid-column:1/-1">Нічого не знайшлося. Змініть назву або приберіть один із фільтрів.</p>';
+const now=[cat,q,l,s,$('inst').checked].join('|');if(now!==shown){shown=now;$('grid').classList.toggle('short',r.length>10)}$('more').hidden=!$('grid').classList.contains('short');$('more').textContent=`Показати ще ${r.length-8}`;
 $('found').textContent=`${r.length} ${plural(r.length,'товар','товари','товарів')}. Ціни, знижки, розміри й наявність наведено як приклад.`;const sc=$('setChip');sc.hidden=!SETS[cat]||!!CATS[cat];if(!sc.hidden){sc.dataset.cat=cat;sc.textContent=SETS[cat][0]}else sc.dataset.cat='';press($('cats'),'cat',cat);$('bar').querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===cat))}
 $('cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button data-cat="${k}">${v}</button>`).join('')+'<button id="setChip" hidden></button>';
 const goBtn=(k,t)=>`<button data-go="${k}">${t}</button>`;
 $('bar').innerHTML=(CATS.sale?'<button class="hotb" data-go="sale">Акції</button>':'')+[...CATS.fresh?['fresh']:[],'pot','home','yard','tool',...Object.keys(SETS).filter(k=>!['sale','fresh','home','yard'].includes(k))].map(k=>goBtn(k,CATS[k]||SETS[k][0])).join('')+'<a href="#pidbir">Підбір</a>';if(!CATS.sale)document.querySelector('.util .deal').innerHTML='Усе для посадки <button data-go="tool">тут</button>';
 $('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.cat;grid()}};
+$('more').onclick=()=>{$('grid').classList.remove('short');$('more').hidden=true;$('grid').children[8]?.querySelector('button')?.focus({preventScroll:true})};
 for(const i of['q','light','sort','inst'])$(i).addEventListener('input',grid);
 
 /* ===== БАНЕР, ЩО ГОРТАЄТЬСЯ ===== */
@@ -245,7 +248,7 @@ g.innerHTML=`<button class="gf" aria-label="Квіточка з подарунк
 document.body.append(g);
 /* визирає 7 с, ховається, за 3 с вистрибує з іншого боку; під курсором чи пальцем не тікає */
 let ht;const later=(f,ms)=>{clearTimeout(ht);ht=setTimeout(f,ms)},peek=()=>{if(gift.on)return;g.classList.toggle('left');g.classList.remove('dive');later(hide,7000)},
-hide=()=>{if(gift.on)return;if(g.matches(':hover,:focus-within')||document.hidden)return later(hide,1500);g.classList.add('dive');later(peek,3000)};later(hide,7000);
+hide=()=>{if(gift.on)return;if(g.matches(':hover,:focus-within')||document.hidden)return later(hide,1500);g.classList.add('dive','met');later(peek,innerWidth<641?25000:3000)};later(hide,7000);
 const bye=()=>{clearTimeout(ht);g.classList.add('off');setTimeout(()=>g.remove(),350)};
 g.addEventListener('click',e=>{
 if(e.target.closest('.gx,[data-go]')){if(!gift.on){gift={no:1};store('kvity-gift',gift)}return bye()}
