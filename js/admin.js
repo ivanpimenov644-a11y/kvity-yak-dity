@@ -29,8 +29,8 @@ async function api(path,body,method,raw){
   return raw?r.text():r.json()}
 async function pull(){const sha=(await api('/git/ref/heads/'+BRANCH)).object.sha,text=(await api(`/contents/${FILE}?ref=${sha}`,null,'GET',true)).replace(/\r/g,'');return{sha,text,...read(text)}}
 /* Фото й список товарів ідуть одним збереженням: або все, або нічого */
-async function push(base,text,photo,message){
-  const tree=[{path:FILE,mode:'100644',type:'blob',content:text}];
+async function push(base,text,photo,message,gone=[]){
+  const tree=[{path:FILE,mode:'100644',type:'blob',content:text},...gone.map(path=>({path,mode:'100644',type:'blob',sha:null}))];
   if(photo){const b=await api('/git/blobs',{content:photo.b64,encoding:'base64'});tree.push({path:photo.path,mode:'100644',type:'blob',sha:b.sha})}
   const c=await api('/git/commits/'+base),t=await api('/git/trees',{base_tree:c.tree.sha,tree}),n=await api('/git/commits',{message,tree:t.sha,parents:[base]});
   await api('/git/refs/heads/'+BRANCH,{sha:n.sha,force:false},'PATCH')}
@@ -46,7 +46,7 @@ async function shrink(file){
 /* ===== ЕКРАНИ ===== */
 const show=id=>{for(const s of['login','list','edit'])$(s).hidden=s!==id;$('exit').hidden=id==='login';scrollTo(0,0)};
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').className=bad?'bad':'';$('msg').hidden=!t};
-const thumb=p=>p.img&&data.IMG[p.img]?`<img src="${esc(data.IMG[p.img])}" alt="">`:'малюнок';
+const thumb=p=>p.img&&data.IMG[p.img]?`<img src="${esc(data.IMG[p.img])}" alt="">`:ART[p.art]?art(p.art):'Без фото';
 function rows(){const q=$('find').value.trim().toLowerCase();$('rows').innerHTML=data.P.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`<button class="rw" data-id="${esc(p.id)}"><span class="th">${thumb(p)}</span><span class="nm"><b>${esc(p.name)}</b><span>${[p.out?'Немає в наявності':'Є в наявності',p.old>p.price&&'Акція',p.isNew&&'Новинка',p.hit&&'Хіт'].filter(Boolean).join(', ')}</span></span><b>${esc(p.price)} ₴</b></button>`).join('')||'<p>Нічого не знайшлося.</p>'}
 const opts=(id,type,names)=>$(id).innerHTML=names.map((n,i)=>`<label><input type="${type}" name="${id}" value="${i+1}">${n}</label>`).join('');
 opts('light','checkbox',LIGHT);opts('water','radio',WATER);opts('bloom','checkbox',MON);
@@ -66,7 +66,12 @@ const tidy=o=>{for(const k in o)if(o[k]===undefined)delete o[k];return o};
 async function run(btn,text,job){if(busy)return;busy=true;const t=btn.textContent;btn.textContent=text;btn.disabled=true;try{await job()}catch(e){if($('edit').hidden)say(e.message,true);else{$('err').textContent=e.message;$('err').hidden=false}}finally{busy=false;btn.disabled=false;btn.textContent=t}}
 /* Щоразу беремо найсвіжіший файл, щоб не затерти чужі зміни */
 const GONE='Цього товару вже немає у списку. Оновіть сторінку.';
-async function commit(change,photo,message){const f=await pull();change(f.P,f.IMG);const text=build(f.text,f.P,f.IMG);if(text!==f.text||photo)await push(f.sha,text,photo,message);data={P:f.P,IMG:f.IMG}}
+/* Фото, які показує хоч один товар */
+const used=(P,IMG)=>new Set(P.flatMap(p=>[p.img,...(p.photos||[])]).map(k=>IMG[k]).filter(Boolean));
+/* Старі фото, які більше ніде не потрібні: ні товарам, ні головній сторінці. Беремо лише ті, що справді лежать у папці img */
+async function unused(sha,old){if(!old.length)return[];const files=(await api('/contents/img?ref='+sha)).map(x=>x.path),page=await api('/contents/index.html?ref='+sha,null,'GET',true);return old.filter(x=>files.includes(x)&&!page.includes(x))}
+async function commit(change,photo,message){const f=await pull(),was=used(f.P,f.IMG);change(f.P,f.IMG);const now=used(f.P,f.IMG),old=[...was].filter(x=>!now.has(x));
+  for(const k in f.IMG)if(old.includes(f.IMG[k]))delete f.IMG[k];const gone=await unused(f.sha,old),text=build(f.text,f.P,f.IMG);if(text!==f.text||photo)await push(f.sha,text,photo,message,gone);data={P:f.P,IMG:f.IMG}}
 
 $('eForm').onsubmit=e=>{e.preventDefault();$('err').hidden=true;if(busy)return;const v=collect();if(!v)return;const id=cur?.id,shot=pic;
   run($('save'),'Зберігаю…',async()=>{let photo=null;
