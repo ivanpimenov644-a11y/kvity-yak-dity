@@ -4,11 +4,11 @@
 <title>Адмінка: Квіти як діти</title>
 <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css">
 </head><body class="adm">
-<header class="ah"><b>Адмінка «Квіти як діти»</b><nav><a href="./" target="_blank" rel="noopener">Відкрити сайт</a><button id="exit" hidden>Вийти</button></nav></header>
-<main class="aw">
+<header class="ad-top"><div><b>Квіти як діти <span>адмінка</span></b><nav id="tabs" aria-label="Розділи" hidden><button data-tab="list">Товари</button><button data-tab="shop">Контакти</button></nav><p><a href="./" target="_blank" rel="noopener">Відкрити сайт</a><button id="exit" hidden>Вийти</button></p></div></header>
+<main class="ad-main">
 <p id="msg" role="status" hidden></p>
 
-<section id="login" class="box" hidden>
+<section id="login" class="ad-box" hidden>
 <h1>Вхід</h1>
 <p>Щоб зберігати товари, потрібен ключ GitHub. Він діє 90 днів, потім треба зробити новий.</p>
 <ol>
@@ -24,33 +24,48 @@
 </section>
 
 <section id="list" hidden>
-<div class="lh"><h1>Товари</h1><button class="btn" id="add">+ Додати товар</button></div>
-<input id="find" type="search" placeholder="Знайти товар" aria-label="Знайти товар">
+<div class="ad-head"><h1>Товари</h1><button class="btn" id="add">+ Додати товар</button></div>
+<div class="ad-tools"><input id="find" type="search" placeholder="Знайти товар" aria-label="Знайти товар"><div id="chips" role="group" aria-label="Показати"></div></div>
 <div id="rows"></div>
+<div id="bar" class="ad-bar" hidden><span id="barT" role="status"></span><button class="ad-lnk" id="undo" type="button">Скасувати</button><button class="btn" id="saveAll" type="button">Зберегти на сайт</button></div>
 </section>
 
-<section id="edit" class="box" hidden>
-<button id="back" class="lnk" type="button">← До списку</button>
+<section id="shop" hidden>
+<div class="ad-head"><h1>Контакти й знижка</h1></div>
+<form id="sForm" class="ad-box" novalidate>
+<p class="mute">Порожні поля на сайті замінить підказка. Впишіть те, що можна показувати всім.</p>
+<div class="ad-two"><label>Телефон<input id="s_phone" type="tel" placeholder="+380"></label><label>Другий телефон<input id="s_phone2" type="tel"></label>
+<label>Telegram<input id="s_telegram" placeholder="ім’я або посилання"></label><label>Instagram<input id="s_instagram" placeholder="ім’я або посилання"></label>
+<label>Facebook<input id="s_facebook" placeholder="ім’я або посилання"></label><label>Viber, номер<input id="s_viber" type="tel" placeholder="+380"></label>
+<label>Пошта<input id="s_email" type="email"></label><label>Графік роботи<input id="s_hours" maxlength="60"></label>
+<label>Місто самовивозу<input id="s_pickup" maxlength="40"></label><label>Адреса самовивозу<input id="s_address" maxlength="100"></label></div>
+<label class="ad-gift">Знижка від квіточки новому покупцеві, %<input id="s_gift" type="number" min="0" max="50" step="1" inputmode="numeric"><span class="small mute">0 вимикає квіточку</span></label>
+<p class="ad-err" id="sErr" role="alert" hidden></p><button class="btn" id="sSave">Зберегти на сайт</button>
+</form></section>
+
+<section id="edit" hidden>
+<button id="back" class="ad-lnk" type="button">← До списку</button>
 <h1 id="eT"></h1>
-<form id="eForm" novalidate>
-<div class="photo"><div id="pv"></div><div><label class="btn ghost">Вибрати фото<input id="photo" type="file" accept="image/*"></label><p class="small mute">Найкраще квадратне фото. Розмір зменшиться сам.</p></div></div>
+<div class="ad-ed"><form id="eForm" class="ad-box" novalidate>
+<fieldset><legend>Фото</legend><div id="ph"></div><label class="btn ghost ad-file">Додати фото<input id="photo" type="file" accept="image/*" multiple></label><p class="small mute">До 6 фото. Перше показуємо в каталозі. Найкраще квадратні, розмір зменшиться сам.</p></fieldset>
 <label>Назва<input id="name" maxlength="60"></label>
 <label>Розділ<select id="cat"><option value="indoor">Вазончик для дому</option><option value="garden">Садова квітка</option><option value="decor">Зелень і пряні для саду</option><option value="tool">Інструмент або все для посадки</option></select></label>
-<div class="two"><label>Ціна, ₴<input id="price" type="number" min="1" step="1" inputmode="numeric"></label>
+<div class="ad-two"><label>Ціна, ₴<input id="price" type="number" min="1" step="1" inputmode="numeric"></label>
 <label>Стара ціна, ₴ (для акції)<input id="old" type="number" min="1" step="1" inputmode="numeric" placeholder="якщо немає, лишіть порожнім"></label></div>
 <label>Розмір<input id="size" maxlength="80" placeholder="Горщик 14 см, висота близько 40 см"></label>
 <label><span id="latL"></span><input id="lat" maxlength="60"></label>
 <label>Короткий опис<textarea id="desc" rows="2" maxlength="200"></textarea></label>
 <label><span id="careL"></span><textarea id="care" rows="3" maxlength="400"></textarea></label>
 <div id="plant">
-<fieldset><legend>Світло (можна кілька)</legend><div class="opts" id="light"></div></fieldset>
-<fieldset><legend>Полив</legend><div class="opts" id="water"></div></fieldset>
-<fieldset><legend>Коли цвіте (якщо не цвіте, лишіть порожнім)</legend><div class="opts" id="bloom"></div></fieldset>
+<fieldset><legend>Світло (можна кілька)</legend><div class="ad-opts" id="light"></div></fieldset>
+<fieldset><legend>Полив</legend><div class="ad-opts" id="water"></div></fieldset>
+<fieldset><legend>Коли цвіте (якщо не цвіте, лишіть порожнім)</legend><div class="ad-opts" id="bloom"></div></fieldset>
 </div>
-<fieldset><legend>Позначки</legend><div class="opts"><label><input type="checkbox" id="isNew">Новинка</label><label><input type="checkbox" id="hit">Хіт</label><label><input type="checkbox" id="out">Немає в наявності</label></div></fieldset>
-<p id="err" role="alert" hidden></p>
-<div class="act"><button class="btn" id="save">Зберегти на сайт</button><button class="lnk del" type="button" id="del">Видалити товар</button></div>
-</form></section>
+<label>Відео (посилання на YouTube, можна не додавати)<input id="video" maxlength="200" placeholder="https://youtu.be/..."></label>
+<fieldset><legend>Позначки</legend><div class="ad-opts"><label><input type="checkbox" id="isNew">Новинка</label><label><input type="checkbox" id="hit">Хіт</label><label><input type="checkbox" id="out">Немає в наявності</label></div></fieldset>
+<p id="err" class="ad-err" role="alert" hidden></p>
+<div class="ad-act"><button class="btn" id="save">Зберегти на сайт</button><button class="ad-lnk ad-del" type="button" id="del">Видалити товар</button></div>
+</form><aside><h2>Так буде на сайті</h2><div id="prev"></div></aside></div></section>
 </main>
 <script src="js/art.js"></script>
 <script src="js/admin.js"></script>
