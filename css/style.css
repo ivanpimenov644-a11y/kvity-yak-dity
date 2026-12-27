@@ -314,3 +314,9 @@ body{font-size:17px;line-height:1.55}h1,h2,h3{letter-spacing:-.015em}h2{font-siz
 /* Доставка в кошику */
 #ship{background:#f1f8ec;border-radius:22px;padding:14px 18px;margin:12px 0}#ship p{margin:0;gap:12px}#ship p b{text-align:right;color:var(--green)}#ship .small{margin-top:2px}.sf{margin-top:12px;font-size:15px}.sf span{display:block;margin-bottom:7px}.sf b{white-space:nowrap}.sf i{display:block;height:10px;background:#d9ebcf;border-radius:99px;overflow:hidden}.sf u{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s}.sf.ok span{font-weight:600;color:var(--green)}
 s{font-size:max(14px,.76em)}.tags span,.rt .tags span{font-size:14px}
+/* Футер: контакти, доставка, менше порожнього місця */
+.ft{padding-top:calc(var(--z)*.5)}.ft .in{grid-template-columns:1.6fr .8fr 1fr 1.4fr}.ft .fd{margin:26px 0 12px}
+.fc p,#ftShip p{margin:0 0 6px;color:#f3dfe6;font-size:16px}.fc .fp{margin-bottom:10px}.fp a,.fp span{display:block;font-size:24px;font-weight:700;line-height:1.35;color:#fff;text-decoration:none;white-space:nowrap}.fp span{opacity:.75}.fp a:hover{text-decoration:underline;text-underline-offset:5px}
+.fs{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#ftShip .fs{margin:0 0 12px}.fs a,.fs span{display:flex;align-items:center;border-radius:99px;font-size:15px;font-weight:600;color:#fff;text-decoration:none}.fs a{min-height:44px;padding:0 18px;background:#fff;color:#642b43}.fs a:hover{background:#fbd3df}.fs span{min-height:34px;padding:0 14px;background:#ffffff1f}.fc .fs span{min-height:44px;padding:0 18px}
+@media(max-width:900px){.ft .in{grid-template-columns:1fr 1fr}.ft .fc{grid-column:1/-1}}
+@media(max-width:640px){.ft{padding-top:calc(var(--z)*.6)}}
