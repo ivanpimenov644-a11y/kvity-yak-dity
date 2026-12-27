@@ -64,7 +64,7 @@ const now=[cat,q,l,s,$('inst').checked].join('|');if(now!==shown){shown=now;$('g
 $('found').textContent=`${r.length} ${plural(r.length,'товар','товари','товарів')}. Ціни, знижки, розміри й наявність наведено як приклад.`;const sc=$('setChip');sc.hidden=!SETS[cat]||!!CATS[cat];if(!sc.hidden){sc.dataset.cat=cat;sc.textContent=SETS[cat][0]}else sc.dataset.cat='';press($('cats'),'cat',cat);$('bar').querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===cat))}
 $('cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button data-cat="${k}">${v}</button>`).join('')+'<button id="setChip" hidden></button>';
 const goBtn=(k,t)=>`<button data-go="${k}">${t}</button>`;
-$('bar').innerHTML=(CATS.sale?'<button class="hotb" data-go="sale">Акції</button>':'')+[...CATS.fresh?['fresh']:[],'pot','home','yard','tool',...Object.keys(SETS).filter(k=>!['sale','fresh','home','yard'].includes(k))].map(k=>goBtn(k,CATS[k]||SETS[k][0])).join('')+'<a href="#pidbir">Підбір</a>';if(!CATS.sale)document.querySelector('.util .deal').innerHTML='Усе для посадки <button data-go="tool">тут</button>';
+$('bar').innerHTML=(CATS.sale?'<button class="hotb" data-go="sale">Акції</button>':'')+[...CATS.fresh?['fresh']:[],'pot','home','yard','tool'].map(k=>goBtn(k,CATS[k]||SETS[k][0])).join('')+'<a href="#pidbir">Підбір</a>';if(!CATS.sale)document.querySelector('.util .deal').innerHTML='Усе для посадки <button data-go="tool">тут</button>';
 $('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.cat;grid()}};
 $('more').onclick=()=>{$('grid').classList.remove('short');$('more').hidden=true;$('grid').children[8]?.querySelector('button')?.focus({preventScroll:true})};
 for(const i of['q','light','sort','inst'])$(i).addEventListener('input',grid);
@@ -325,7 +325,7 @@ $('uPhone').innerHTML='Дзвоніть: '+(SHOP.phone?`<a href="tel:${SHOP.phon
 const pageLinks='<a href="#zamovlennia" data-pay>Оплата і доставка</a><button data-acc="zamovlennia">Мої замовлення</button>';
 $('careBox').innerHTML=contact()+'<a href="#zamovlennia">Питання про догляд</a><a href="#pidbir">Допомога з вибором рослини</a>';
 const col=(t,k,r)=>`<div><h3>${t}</h3>${P.filter(p=>k==='tool'?p.form===k:SETS[k][1](p)).map(p=>`<button data-open="${p.id}">${p.name}</button>`).join('')}${goBtn(k,'<b>'+r+'</b>')}</div>`;
-$('mega').innerHTML=col('Вазончики для дому','home','Усі для дому')+col('Вазончики для саду','yard','Усі для саду')+col('Інструменти','tool','Усі інструменти')+`<div><h3>Допомога</h3><a href="#pidbir">Підібрати рослину</a>${goBtn('shade','Для тіні')}<div class="mob">${pageLinks}</div></div>`;
+$('mega').innerHTML=col('Вазончики для дому','home','Усі для дому')+col('Вазончики для саду','yard','Усі для саду')+col('Інструменти','tool','Усі інструменти')+`<div><h3>Добірки</h3>${['roses','peonies','lilies','hydr','orch','succ','herbs'].filter(k=>P.some(SETS[k][1])).map(k=>goBtn(k,SETS[k][0])).join('')}</div>`+`<div><h3>Допомога</h3><a href="#pidbir">Підібрати рослину</a>${goBtn('shade','Для тіні')}<div class="mob">${pageLinks}</div></div>`;
 const POP=[['catBtn','mega'],['careBtn','careBox']],shut=x=>{POP.forEach(([b,p])=>{if(p!==x){$(p).hidden=true;$(b).setAttribute('aria-expanded','false')}});if(x!=='sug')$('sug').hidden=true};
 POP.forEach(([b,p])=>$(b).onclick=()=>{shut(p);$(p).hidden=!$(p).hidden;$(b).setAttribute('aria-expanded',!$(p).hidden)});
 const toCat=()=>$('katalog').scrollIntoView();
