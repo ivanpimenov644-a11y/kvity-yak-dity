@@ -295,7 +295,5 @@ body{font-size:17px;line-height:1.55}h1,h2,h3{letter-spacing:-.015em}h2{font-siz
 #cOut:not(:empty){margin-top:18px;border:0;background:linear-gradient(120deg,#ffeaf0,#fff6e4);border-radius:32px;padding:clamp(20px,3vw,34px);outline:0}#cOut h2{font-size:26px;margin:0 0 8px}#cOut textarea{background:#fff}#cOut .row{display:flex;flex-wrap:wrap;gap:10px;margin:0}
 @media(max-width:760px){#cOut .btn{width:100%}}
 /* Банер звернення */
-.nh{position:relative;isolation:isolate;overflow:hidden;min-height:290px;display:flex;align-items:center;background:linear-gradient(90deg,#ece4fa 25%,#e6d6cf 58%,#dfcab9);border-radius:36px;padding:clamp(22px,3vw,38px) clamp(22px,3.500vw,46px)}.nh>div{max-width:min(470px,58%)}.nh p{font-size:18px;margin:0 0 16px}.nh .nt{display:inline-block;margin:0;background:#ffffffc7;border-radius:99px;padding:8px 18px;font-size:15px;font-weight:600;color:#123d25}.nh .btn{margin:0 10px 10px 0}
-.nh>img{position:absolute;z-index:-1;right:0;top:0;width:52%;height:100%;object-fit:cover;object-position:50% 60%;-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
-.nh{margin-bottom:18px}
-@media(max-width:760px){.nh{border-radius:28px;padding:236px 20px 24px;background:linear-gradient(180deg,#e6d6cf 40%,#ece4fa 70%)}.nh>div{max-width:none}.nh>img{width:100%;height:250px;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}}
+.nh{margin-bottom:18px;background:linear-gradient(110deg,#fde3ea,#fff1d6 55%,#e2f2d8);border-radius:36px;padding:clamp(24px,3.500vw,46px)}.nh p{font-size:18px;margin:0 0 16px}.nh .nt{display:inline-block;margin:0;background:#ffffffc7;border-radius:99px;padding:8px 18px;font-size:15px;font-weight:600;color:#123d25}
+@media(max-width:760px){.nh{border-radius:28px;padding:24px 20px}}
