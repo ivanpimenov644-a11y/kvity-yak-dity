@@ -311,4 +311,6 @@ body{font-size:17px;line-height:1.55}h1,h2,h3{letter-spacing:-.015em}h2{font-siz
 @media(max-width:640px){.bar button,.bar a{font-size:16px;padding:0 14px}}
 /* Стара ціна й позначки: не дрібніші за 14px */
 @media(min-width:1001px){.mega{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 22px}}
+/* Доставка в кошику */
+#ship{background:#f1f8ec;border-radius:22px;padding:14px 18px;margin:12px 0}#ship p{margin:0;gap:12px}#ship p b{text-align:right;color:var(--green)}#ship .small{margin-top:2px}.sf{margin-top:12px;font-size:15px}.sf span{display:block;margin-bottom:7px}.sf b{white-space:nowrap}.sf i{display:block;height:10px;background:#d9ebcf;border-radius:99px;overflow:hidden}.sf u{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s}.sf.ok span{font-weight:600;color:var(--green)}
 s{font-size:max(14px,.76em)}.tags span,.rt .tags span{font-size:14px}
