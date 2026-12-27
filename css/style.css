@@ -253,3 +253,5 @@ body{font-size:17px;line-height:1.55}h1,h2,h3{letter-spacing:-.015em}h2{font-siz
 .gf img{width:64px}.gift.met .gf span,.item .gift{display:none}.gx{bottom:34px;right:-16px}
 }
 @media(max-width:350px){.catb svg{display:none}}
+/* Пошук без рожевого: коли натиснули, лише м'який світло-зелений обідок */
+.find input:focus,.find input:focus-visible{outline:0}.find:focus-within{box-shadow:0 0 0 4px #d9edd2}.find>button:hover{color:#174f2c}.find>button:focus-visible{outline-color:var(--green)}
